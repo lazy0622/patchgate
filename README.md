@@ -1,8 +1,8 @@
-# Verified Coding Agent：代码修复 Agent 的控制层
+# PatchGate：可验证的代码修复 Agent
 
 让本地部署的中等规模模型修真实仓库里的 bug。模型本身不变，只在执行循环外加一层控制：预算提醒、补丁校验、提交门控、输出截断恢复和缓存感知的上下文折叠。每个模块单独开关、单独做对照实验，失败按类别自动归因，全过程可以在回放页逐步查看。
 
-**[在线回放](https://lazy0622.github.io/verified-coding-agent/)** · [实验细节与复现](docs/experiments.md) · [公开结果报告](docs/results/RESULTS.md)
+**[在线回放](https://lazy0622.github.io/patchgate/)** · [实验细节与复现](docs/experiments.md) · [公开结果报告](docs/results/RESULTS.md)
 
 ![轨迹回放总览](docs/screenshot.png)
 
@@ -69,7 +69,7 @@ Python、vLLM（本地部署 Qwen3.6-35B-A3B AWQ，前缀缓存）、LiteLLM、D
 
 ## 回放页
 
-在线地址：https://lazy0622.github.io/verified-coding-agent/
+在线地址：https://lazy0622.github.io/patchgate/
 
 ![轨迹回放总览](docs/screenshot.png)
 

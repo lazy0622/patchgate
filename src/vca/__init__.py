@@ -1,1 +1,1 @@
-"""Verified Coding Agent extensions for mini-SWE-agent."""
+"""PatchGate: verification and recovery control layer for mini-SWE-agent."""

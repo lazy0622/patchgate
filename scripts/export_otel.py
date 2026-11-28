@@ -144,7 +144,7 @@ def build_otlp(trajectory, recording):
     spans[0]["startTimeUnixNano"] = min((s["startTimeUnixNano"] for s in spans), key=int)
     spans[0]["endTimeUnixNano"] = max((s["endTimeUnixNano"] for s in spans), key=int)
     return {"resourceSpans": [{
-        "resource": {"attributes": [_attribute("service.name", "verified-coding-agent")]},
+        "resource": {"attributes": [_attribute("service.name", "patchgate")]},
         "scopeSpans": [{"scope": {"name": "vca.recorded_trace"}, "spans": spans}],
     }]}
 
