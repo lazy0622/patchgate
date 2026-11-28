@@ -1,0 +1,11 @@
+.venv/
+.ai/
+AGENTS.md
+runs/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.env
+.env.*

@@ -1,0 +1,13 @@
+agent:
+  step_limit: 80
+  cost_limit: 0
+  wall_time_limit_seconds: 1200
+model:
+  model_name: openai/qwen3.6-35b-a3b
+  cost_tracking: ignore_errors
+  model_kwargs:
+    api_base: http://127.0.0.1:8000/v1
+    api_key: local
+    timeout: 120
+environment:
+  pull_timeout: 900

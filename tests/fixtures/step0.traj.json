@@ -1,0 +1,19 @@
+{
+  "instance_id": "psf__requests-2317",
+  "info": {
+    "exit_status": "Submitted",
+    "model_stats": {"instance_cost": 0.050575184000000016, "api_calls": 21}
+  },
+  "messages": [
+    {"role": "assistant", "extra": {"response": {"usage": {
+      "prompt_tokens": 1602,
+      "completion_tokens": 111,
+      "prompt_tokens_details": {"cached_tokens": 0}
+    }}}},
+    {"role": "assistant", "extra": {"response": {"usage": {
+      "prompt_tokens": 3016,
+      "completion_tokens": 93,
+      "prompt_tokens_details": {"cached_tokens": 1664}
+    }}}}
+  ]
+}

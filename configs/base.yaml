@@ -1,0 +1,8 @@
+agent:
+  step_limit: 80
+  cost_limit: 0.8
+  wall_time_limit_seconds: 1200
+model:
+  model_name: deepseek/deepseek-v4-pro
+environment:
+  pull_timeout: 900

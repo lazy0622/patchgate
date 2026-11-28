@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>代码修复 Agent 控制层实测对照 · Verified Coding Agent</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="wordmark" href="./">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="8"/><path d="m7.5 9 5 5-5 5m8 0h5"/></svg>
+        Verified Coding Agent
+      </a>
+      <span class="live-state">离线回放：实测录制</span>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="intro">
+      <h1>代码修复 Agent 控制层实测回放</h1>
+      <p class="intro-description">在同一模型上逐层加预算提醒、补丁校验、提交门控和上下文折叠，SWE-bench Verified 固定 30 题、每组 3 轮实测</p>
+      <dl class="metadata">
+        <div><dt>模型</dt><dd>Qwen3.6-35B-A3B-AWQ <span>· 本地 vLLM 部署</span></dd></div>
+        <div><dt>数据集</dt><dd>SWE-bench Verified <span>· 固定 30 题</span></dd></div>
+        <div><dt>录制日期</dt><dd id="dates">读取中</dd></div>
+      </dl>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="回放视图">
+      <button type="button" id="tab-overview" role="tab" aria-selected="true" aria-controls="overview">实验总览</button>
+      <button type="button" id="tab-compare" role="tab" aria-selected="false" aria-controls="compare" tabindex="-1">单题逐步对照</button>
+      <button type="button" id="tab-tokens" role="tab" aria-selected="false" aria-controls="tokens" tabindex="-1">Token 与缓存</button>
+    </nav>
+    <aside class="notice">
+      <span>diff 能应用 ≠ 修复正确，以官方评分为准</span>
+    </aside>
+    <p class="status" id="status" role="status">正在读取实测数据…</p>
+    <div id="controls" class="controls" hidden>
+      <label class="case-control">典型案例 / 题目<select id="instance"></select></label>
+      <label>左侧（基线）<select id="baseline"></select></label>
+      <label>右侧（控制层）<select id="variant"></select></label>
+    </div>
+    <section id="overview" role="tabpanel" aria-labelledby="tab-overview"></section>
+    <section id="compare" role="tabpanel" aria-labelledby="tab-compare" hidden></section>
+    <section id="tokens" role="tabpanel" aria-labelledby="tab-tokens" hidden></section>
+  </main>
+</body>
+</html>

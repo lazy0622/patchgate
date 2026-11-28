@@ -1,0 +1,19 @@
+{
+  "psf__requests-2317": {
+    "patch_is_None": false,
+    "patch_exists": true,
+    "patch_successfully_applied": true,
+    "resolved": false,
+    "infra_failure": false,
+    "tests_status": {
+      "FAIL_TO_PASS": {
+        "success": ["test_requests.py::RequestsTestCase::test_HTTP_302_ALLOW_REDIRECT_GET"],
+        "failure": ["test_requests.py::RequestsTestCase::test_requests_history_is_saved"]
+      },
+      "PASS_TO_PASS": {
+        "success": ["test_requests.py::RequestsTestCase::test_BASICAUTH_TUPLE_HTTP_200_OK_GET"],
+        "failure": []
+      }
+    }
+  }
+}

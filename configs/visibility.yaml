@@ -1,0 +1,8 @@
+agent:
+  visibility_ladder: true
+  visibility_batch_rounds: 8
+  recent_rounds: 8
+  visibility_long_chars: 3000
+  visibility_backend: rule_only
+  task_state: true
+  task_state_max_chars: 800

@@ -1,0 +1,4 @@
+agent:
+  compaction_high_watermark: 48000
+  context_compaction_v2: true
+  recent_rounds: 6

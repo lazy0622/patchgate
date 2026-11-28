@@ -1,0 +1,7 @@
+agent:
+  gate_smoke_timeout_s: 60
+  step_output_tokens: 1024
+  truncation_retry_tokens: 4096
+  model_context_tokens: 65536
+  submit_gate: true
+  time_budget_reminder: true

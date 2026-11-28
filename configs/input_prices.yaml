@@ -1,0 +1,5 @@
+# USD per million input tokens. Fixed comparison rates taken from the
+# repository's recorded LiteLLM DeepSeek v4-pro rates in docs/architecture.md.
+# Local Qwen and Jev-Style run without API charges.
+cached_per_million: 0.044
+uncached_per_million: 1.32

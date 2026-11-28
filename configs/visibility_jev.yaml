@@ -1,0 +1,4 @@
+agent:
+  visibility_backend: jevstyle
+  visibility_jev_port: 8715
+  visibility_jev_timeout_s: 8

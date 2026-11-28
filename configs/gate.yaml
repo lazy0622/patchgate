@@ -1,0 +1,5 @@
+agent:
+  gate_smoke_timeout_s: 60
+  step_output_tokens: 1024
+  submit_gate: true
+  time_budget_reminder: true
