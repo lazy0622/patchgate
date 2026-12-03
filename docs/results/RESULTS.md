@@ -1,8 +1,25 @@
 # eval30 正式评测结果
 
+## 结论
+
+固定 30 题，每组 3 轮，官方评分容器判定。最终配置是 gate_v3（预算提醒、兜底提交、补丁校验、提交门控、截断重试），不含观察折叠。
+
+| 配置 | 三轮解决数 | 均值 | 平均输入 token |
+| --- | --- | ---: | ---: |
+| base（无控制层） | 14 / 13 / 12 | 13.00 | 1,178,408 |
+| budget_check（+ 预算提醒、兜底提交、补丁校验） | 22 / 19 / 22 | 21.00 | 1,225,832 |
+| gate_v3（+ 提交门控、截断重试，最终配置） | 22 / 22 / 22 | 22.00 | 1,265,016 |
+
+- 无效补丁归因从 base 的 15 次降到 gate_v3 的 0 次；预算耗尽从 26 次降到 10 次。
+- 连续格式错误退出从 gate 的 15 次降到 gate_v3 的 0 次。
+- 最终配置的平均输入 token 比 base 多约 7%。
+- 48K 观察折叠只在 full_v2 中开启：它比 budget_check 少 16.8% 输入 token，但均值降到 20.00，所以没有进入最终配置。下文“早期配置对比”保留这组实验的完整记录。
+
+## 早期配置对比（含 full_v2）
+
 full_v2 未同时达到三项预设目标。与 budget_check 相比，平均解决数从 21.00 降到 20.00，平均输入 token 下降 16.8%，平均未命中 token 增加 3.3%。
 
-## 配置汇总
+### 配置汇总
 
 | 配置 | 三轮解决数 | 均值 ± 样本标准差 | 平均调用 | 平均输入 token | 平均未命中 token | 缓存命中 | 估算输入费用 | 平均耗时（秒） |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -15,7 +32,7 @@ full_v2 未同时达到三项预设目标。与 budget_check 相比，平均解�
 
 评分错误按未解决计。涉及 base r1（django__django-16333, scikit-learn__scikit-learn-12682）、base r2（astropy__astropy-14995, django__django-12308, django__django-13109, django__django-15315, django__django-16333, pydata__xarray-4075）、base r3（django__django-11451, django__django-12308, django__django-12713, django__django-15525, pydata__xarray-4075, scikit-learn__scikit-learn-12682, sympy__sympy-23950）、budget_check r3（sympy__sympy-23950）。
 
-## 每次运行
+### 每次运行
 
 | 配置 | 轮次 | 解决 / 30 | 平均调用 | 平均输入 token | 平均未命中 token | 缓存命中 | 估算输入费用 | 平均耗时（秒） |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -32,9 +49,9 @@ full_v2 未同时达到三项预设目标。与 budget_check 相比，平均解�
 | full_v2 | 2 | 21 | 52.4 | 1,021,285 | 69,442 | 93.20% | $0.134 | 251.9 |
 | full_v2 | 3 | 19 | 53.7 | 996,468 | 71,623 | 92.81% | $0.135 | 248.3 |
 
-## 退出与归因
+### 退出与归因
 
-### 三轮汇总
+#### 三轮汇总
 
 | 配置 | 退出状态 | 归因 |
 | --- | --- | --- |
@@ -43,7 +60,7 @@ full_v2 未同时达到三项预设目标。与 budget_check 相比，平均解�
 | gate | LimitsExceeded × 18、RepeatedFormatError × 15、Submitted × 57 | RESOLVED × 62、BUDGET_EXCEEDED × 18、UNVERIFIED_SUBMIT × 7、LOCALIZATION_ERROR × 1、INCORRECT_FIX × 2 |
 | full_v2 | LimitsExceeded × 18、RepeatedFormatError × 13、Submitted × 59 | RESOLVED × 60、BUDGET_EXCEEDED × 19、UNVERIFIED_SUBMIT × 10、INCORRECT_FIX × 1 |
 
-### 每次运行
+#### 每次运行
 
 | 配置 | 轮次 | 退出状态 | 归因 |
 | --- | --- | --- | --- |
@@ -60,7 +77,7 @@ full_v2 未同时达到三项预设目标。与 budget_check 相比，平均解�
 | full_v2 | 2 | LimitsExceeded × 6、RepeatedFormatError × 4、Submitted × 20 | RESOLVED × 21、BUDGET_EXCEEDED × 6、UNVERIFIED_SUBMIT × 2、INCORRECT_FIX × 1 |
 | full_v2 | 3 | LimitsExceeded × 5、RepeatedFormatError × 4、Submitted × 21 | RESOLVED × 19、BUDGET_EXCEEDED × 6、UNVERIFIED_SUBMIT × 5 |
 
-## 提交门控
+### 提交门控
 
 | 范围 | 触发 | 各检查驳回 | 被驳回题数 | 被驳回后解决 | 门控耗时占比 |
 | --- | --- | --- | --- | --- | --- |
@@ -75,7 +92,7 @@ full_v2 未同时达到三项预设目标。与 budget_check 相比，平均解�
 
 门控耗时包括提交检查和额外指纹跟踪。被驳回后解决按实例计一次。两种配置在工作区差异和已有测试改动两项均未产生驳回。
 
-## 折叠和缓存重放
+### 折叠和缓存重放
 
 | 运行 | 折叠次数 × 题数 | 核对请求 | 实测未命中 token | 预测未命中 token | 相对误差 |
 | --- | --- | --- | --- | --- | --- |
@@ -88,7 +105,7 @@ full_v2 未同时达到三项预设目标。与 budget_check 相比，平均解�
 
 未命中预测使用同次请求的实测输入总数扣除预测命中。命中量由相邻请求最长公共前缀按 1,056 token 对齐。
 
-## 配对比较
+### 配对比较
 
 | 配对方向 | 胜 | 平 | 负 | 三轮合计解决差 | 双侧精确 p |
 | --- | --- | --- | --- | --- | --- |
@@ -99,7 +116,7 @@ full_v2 未同时达到三项预设目标。与 budget_check 相比，平均解�
 
 每题先分别累加两组在三轮中解决的次数。双侧精确符号检验使用非零差值的方向，配对单位为 30 道题。
 
-## 运行环境
+### 运行环境
 
 vLLM 于 2026-11-28T02:20:51+08:00 启动，2026-11-28T02:22:32+08:00 就绪，2026-11-28T08:27:37+08:00 确认退出。GPU 0 空闲显存从 4,322 MiB 恢复至 36,822 MiB。
 

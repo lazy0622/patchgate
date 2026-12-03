@@ -22,6 +22,8 @@ SWE-bench Verified 固定 30 题，同一本地模型 Qwen3.6-35B-A3B（AWQ，vL
 - 提交门控三轮驳回 4 题，其中 3 题修改后解决；门控耗时占总时间 4.5%。
 - 前缀缓存命中率保持在 94% 左右；整套控制层相对基线输入 token 多 7%。
 
+**一分钟核查**：[门控驳回后修对](https://lazy0622.github.io/patchgate/#case-0) · [无效 diff 经校验修复](https://lazy0622.github.io/patchgate/#case-1) · [门控通过但官方判错](https://lazy0622.github.io/patchgate/#case-4)。每个链接打开同一道题的基线与控制层两条轨迹，逐步对照。
+
 ## 设计
 
 ```mermaid

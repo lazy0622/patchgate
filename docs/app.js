@@ -436,12 +436,17 @@ for (const [i, tab] of tabs.entries()) {
     tabs[target].focus();
   });
 }
-select("instance").addEventListener("change", () => { setCase(); update(); });
+function syncHash() {
+  const value = select("instance").value;
+  history.replaceState(null, "", value.startsWith("case-") ? "#" + value : location.pathname + location.search);
+}
+select("instance").addEventListener("change", () => { setCase(); syncHash(); update(); });
 select("overview").addEventListener("click", (event) => {
   const button = event.target.closest("[data-case]");
   if (!button) return;
   select("instance").value = "case-" + button.dataset.case;
   setCase();
+  syncHash();
   const tab = select("tab-compare");
   showTab(tab);
   tab.focus({preventScroll: true});
@@ -476,13 +481,20 @@ select("compare").addEventListener("click", async (event) => {
 });
 
 try {
+  const linked = /^#case-(\d+)$/.exec(location.hash);
   index = await read("./data/index.json");
   const first = index.dates[0];
   const last = index.dates.at(-1);
   select("dates").textContent = (first === last ? first : first + " 至 " + last) + "（UTC+8）";
   renderOverview();
   fillControls();
-  update();
+  if (linked && index.featured[Number(linked[1])]) {
+    select("instance").value = "case-" + linked[1];
+    setCase();
+    showTab(select("tab-compare"));
+  } else {
+    update();
+  }
 } catch (error) {
   announce("读取数据失败（" + error.message + "）。请通过静态 HTTP 服务打开。", true);
 }
